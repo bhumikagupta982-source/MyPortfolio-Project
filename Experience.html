@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Experience | Bhumika Portfolio</title>
+
+  <!-- Google Font -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right,#edf4ff,#f8fbff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 0;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* Background */
+
+    .blob1,
+    .blob2,
+    .blob3{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(40px);
+      animation:float 6s infinite ease-in-out;
+    }
+
+    .blob1{
+      width:250px;
+      height:250px;
+      background:#4da6ff;
+      bottom:-100px;
+      left:-80px;
+    }
+
+    .blob2{
+      width:180px;
+      height:180px;
+      background:#cfe5ff;
+      top:-50px;
+      right:100px;
+      animation-delay:2s;
+    }
+
+    .blob3{
+      width:120px;
+      height:120px;
+      background:#dcecff;
+      bottom:120px;
+      right:80px;
+      animation-delay:1s;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* Main Container */
+
+    .container{
+      width:92%;
+      max-width:1250px;
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(18px);
+      border-radius:30px;
+      padding:35px 40px;
+      position:relative;
+      z-index:10;
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+      animation:fade 1.2s ease;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* Navbar */
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:50px;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#0b6cff;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+      align-items:center;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-size:15px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a:hover{
+      color:#0b6cff;
+    }
+
+    .active{
+      color:#0b6cff;
+    }
+
+    .active::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-7px;
+      width:100%;
+      height:2px;
+      background:#0b6cff;
+    }
+
+    .hire-btn{
+      background:#0b6cff;
+      color:white;
+      padding:11px 22px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(11,108,255,0.3);
+    }
+
+    /* Heading */
+
+    .top{
+      margin-bottom:40px;
+    }
+
+    .top span{
+      background:#eaf3ff;
+      color:#0b6cff;
+      padding:8px 18px;
+      border-radius:20px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .top h1{
+      margin-top:20px;
+      font-size:50px;
+      color:#111827;
+    }
+
+    .top h1 span{
+      color:#0b6cff;
+    }
+
+    .top p{
+      margin-top:12px;
+      color:#6b7280;
+      font-size:16px;
+    }
+
+    /* Timeline */
+
+    .timeline{
+      display:flex;
+      flex-direction:column;
+      gap:28px;
+    }
+
+    .timeline-card{
+      background:white;
+      border-radius:24px;
+      padding:25px;
+      display:grid;
+      grid-template-columns:120px 1fr 1fr;
+      gap:25px;
+      align-items:center;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      transition:0.4s;
+      opacity:0;
+      transform:translateY(50px);
+    }
+
+    .timeline-card.show{
+      opacity:1;
+      transform:translateY(0px);
+    }
+
+    .timeline-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 35px rgba(11,108,255,0.15);
+    }
+
+    /* Left */
+
+    .year-box{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .number{
+      width:50px;
+      height:50px;
+      background:#eef5ff;
+      color:#0b6cff;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:700;
+    }
+
+    .year{
+      color:#0b6cff;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    /* Center */
+
+    .middle{
+      display:flex;
+      align-items:flex-start;
+      gap:18px;
+    }
+
+    .icon{
+      width:70px;
+      height:70px;
+      background:#eef5ff;
+      color:#0b6cff;
+      border-radius:18px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:28px;
+      flex-shrink:0;
+    }
+
+    .content h2{
+      color:#111827;
+      font-size:22px;
+      margin-bottom:8px;
+    }
+
+    .content h3{
+      color:#0b6cff;
+      font-size:16px;
+      margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .content p{
+      color:#6b7280;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    /* Right */
+
+    .points{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .point{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#444;
+      font-size:14px;
+    }
+
+    .point i{
+      color:#0b6cff;
+    }
+
+    /* Bottom Stats */
+
+    .stats{
+      margin-top:40px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .stat-box{
+      background:white;
+      border-radius:20px;
+      padding:22px;
+      text-align:center;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      transition:0.4s;
+    }
+
+    .stat-box:hover{
+      transform:translateY(-8px);
+      box-shadow:0 12px 30px rgba(11,108,255,0.15);
+    }
+
+    .stat-box i{
+      font-size:28px;
+      color:#0b6cff;
+      margin-bottom:12px;
+    }
+
+    .stat-box h2{
+      font-size:35px;
+      color:#111827;
+      margin-bottom:6px;
+    }
+
+    .stat-box p{
+      color:#6b7280;
+      font-size:14px;
+    }
+
+    /* Responsive */
+
+    @media(max-width:1050px){
+
+      .timeline-card{
+        grid-template-columns:1fr;
+      }
+
+      .stats{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      .container{
+        width:92%;
+        padding:25px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:18px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .top h1{
+        font-size:38px;
+      }
+
+      .middle{
+        flex-direction:column;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- Background -->
+
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+
+  <!-- Main Container -->
+
+  <div class="container">
+
+    <!-- Navbar -->
+
+    <nav>
+
+      <div class="logo">
+        BG .
+      </div>
+
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="About.html">About</a></li>
+
+        <li><a href="Skills.html">Skills</a></li>
+
+        <li><a href="Projects.html">Projects</a></li>
+
+        <li><a href="Experience.html" class="active">Experience</a></li>
+
+        <li><a href="Contact.html">Contact</a></li>
+
+        <li>
+          <a href="Hire.html" class="hire-btn">
+            Hire Me
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <!-- Heading -->
+
+    <div class="top">
+
+      <span>
+        Experience
+      </span>
+
+      <h1>
+        Experience / Work <span>Journey</span>
+      </h1>
+
+      <p>
+        My journey of learning, building
+        and improving through practical projects.
+      </p>
+
+    </div>
+
+    <!-- Timeline -->
+
+    <div class="timeline">
+
+      <!-- Card 1 -->
+
+      <div class="timeline-card">
+
+        <div class="year-box">
+
+          <div class="number">
+            01
+          </div>
+
+          <div class="year">
+            Jan 2025 - Present
+          </div>
+
+        </div>
+
+        <div class="middle">
+
+          <div class="icon">
+            <i class="fab fa-java"></i>
+          </div>
+
+          <div class="content">
+
+            <h2>
+              Java & DSA Training
+            </h2>
+
+            <h3>
+              TechnoSkill Coding Classes, Balaghat
+            </h3>
+
+            <p>
+              Started programming journey with
+              Java and DSA while learning
+              logic building and problem solving.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="points">
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Java fundamentals
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            DSA basics
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Logic building
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 2 -->
+
+      <div class="timeline-card">
+
+        <div class="year-box">
+
+          <div class="number">
+            02
+          </div>
+
+          <div class="year">
+            2025 - Present
+          </div>
+
+        </div>
+
+        <div class="middle">
+
+          <div class="icon">
+            <i class="fas fa-code"></i>
+          </div>
+
+          <div class="content">
+
+            <h2>
+              Frontend Development
+            </h2>
+
+            <h3>
+              Self Projects & Practice
+            </h3>
+
+            <p>
+              Built responsive websites and
+              creative frontend projects using
+              HTML, CSS and JavaScript.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="points">
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            15+ projects created
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Responsive UI
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Modern web design
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 3 -->
+
+      <div class="timeline-card">
+
+        <div class="year-box">
+
+          <div class="number">
+            03
+          </div>
+
+          <div class="year">
+            2025
+          </div>
+
+        </div>
+
+        <div class="middle">
+
+          <div class="icon">
+            <i class="fas fa-robot"></i>
+          </div>
+
+          <div class="content">
+
+            <h2>
+              AI & Graphic Designing
+            </h2>
+
+            <h3>
+              Creative Technology Learning in TechnoSkill, Balaghat
+            </h3>
+
+            <p>
+              Learned AI tools, prompt workflows
+              and graphic designing concepts for
+              creative digital content.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="points">
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            AI tools learning
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Prompt engineering
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Creative design
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Card 4 -->
+
+      <div class="timeline-card">
+
+        <div class="year-box">
+
+          <div class="number">
+            04
+          </div>
+
+          <div class="year">
+            2024
+          </div>
+
+        </div>
+
+        <div class="middle">
+
+          <div class="icon">
+            <i class="fas fa-tower-cell"></i>
+          </div>
+
+          <div class="content">
+
+            <h2>
+              5G Technician Certification
+            </h2>
+
+            <h3>
+                PMKK-Balaghat Center
+            </h3>
+
+            <p>
+              Completed 5G Technician training
+              with networking and communication
+              technology basics.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="points">
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Networking basics
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Communication tech
+          </div>
+
+          <div class="point">
+            <i class="fas fa-check-circle"></i>
+            Technical learning
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="stats">
+
+      <div class="stat-box">
+
+        <i class="fas fa-rocket"></i>
+
+        <h2>
+          15+
+        </h2>
+
+        <p>
+          Projects Completed
+        </p>
+
+      </div>
+
+      <div class="stat-box">
+
+        <i class="fas fa-code"></i>
+
+        <h2>
+          2025
+        </h2>
+
+        <p>
+          Started Coding Journey
+        </p>
+
+      </div>
+
+      <div class="stat-box">
+
+        <i class="fas fa-laptop-code"></i>
+
+        <h2>
+          Frontend
+        </h2>
+
+        <p>
+          Web Development Focus
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JavaScript Animation -->
+
+  <script>
+
+    const cards =
+    document.querySelectorAll(".timeline-card");
+
+    window.addEventListener("scroll",()=>{
+
+      cards.forEach(card=>{
+
+        const cardTop =
+        card.getBoundingClientRect().top;
+
+        if(cardTop < window.innerHeight - 100){
+
+          card.classList.add("show");
+
+        }
+
+      });
+
+    });
+
+    window.dispatchEvent(new Event("scroll"));
+
+  </script>
+
+</body>
+</html>

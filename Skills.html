@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Bhumika Gupta</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg, #edf4ff, #f0f7ff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .blob1, .blob2, .blob3{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(35px);
+      opacity: 0.65;
+      animation:float 7s infinite ease-in-out;
+    }
+
+    .blob1{ width:260px; height:260px; background:#4da6ff; bottom:-90px; left:-90px; }
+    .blob2{ width:190px; height:190px; background:#a3d4ff; top:-60px; right:140px; animation-delay:2.5s; }
+    .blob3{ width:130px; height:130px; background:#d0e9ff; bottom:90px; right:110px; animation-delay:1s; }
+
+    @keyframes float{
+      0%, 100% { transform:translateY(0); }
+      50% { transform:translateY(-25px); }
+    }
+
+    /* Container */
+    .container{
+      width: 100%;
+      max-width: 1080px;
+      background:rgba(255,255,255,0.88);
+      backdrop-filter:blur(22px);
+      border-radius:32px;
+      padding: 40px 45px;
+      box-shadow:0 15px 60px rgba(0,0,0,0.12);
+      animation:fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn{
+      from{ opacity:0; transform:translateY(40px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* Navbar */
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:50px;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#0b6cff;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:34px;
+      align-items:center;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-size:16px;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a:hover{ color:#0b6cff; }
+
+    .active{ color:#0b6cff; }
+    .active::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:100%;
+      height:2.5px;
+      background:#0b6cff;
+    }
+
+    .hire-btn{
+      background:#0b6cff;
+      color:white;
+      padding:12px 26px;
+      border-radius:50px;
+      font-weight:600;
+      box-shadow:0 6px 20px rgba(11,108,255,0.3);
+      transition:0.3s;
+    }
+    .hire-btn:hover{
+      transform:translateY(-4px);
+    }
+
+    /* Heading */
+    .heading{
+      text-align:center;
+      margin-bottom:55px;
+      animation:fadeIn 1s ease;
+    }
+
+    .heading span{
+      color:#0b6cff;
+      font-size:45.5px;
+      font-weight:600;
+    }
+
+    .heading h1{
+      font-size:48px;
+      margin:20px 0 12px;
+      color:#111827;
+    }
+
+    .heading p{
+      color:#555;
+      font-size:16.5px;
+      max-width:620px;
+      margin:0 auto;
+    }
+
+    /* Skills Grid */
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:28px;
+      margin-bottom:60px;
+    }
+
+    .skill-card{
+      background:white;
+      border-radius:24px;
+      padding:32px 28px;
+      box-shadow:0 10px 35px rgba(0,0,0,0.08);
+      transition:all 0.4s ease;
+      opacity:0;
+      transform:translateY(30px);
+    }
+
+    .skill-card.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .skill-card:hover{
+      transform:translateY(-12px) scale(1.03);
+      box-shadow:0 20px 45px rgba(11,108,255,0.15);
+    }
+
+    .card-header{
+      display:flex;
+      align-items:center;
+      gap:16px;
+      margin-bottom:22px;
+    }
+
+    .card-header i{
+      font-size:32px;
+      color:#0b6cff;
+      transition:0.3s;
+    }
+
+    .skill-card:hover .card-header i{
+      transform:rotate(12deg) scale(1.1);
+    }
+
+    .card-header h2{
+      font-size:24px;
+      color:#111827;
+    }
+
+    .card-desc{
+      color:#666;
+      line-height:1.75;
+      margin-bottom:28px;
+      font-size:15px;
+    }
+
+    .tech-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .tech-item{
+      background:#f8fbff;
+      padding:14px 16px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:15px;
+      font-weight:500;
+      color:#333;
+      transition:all 0.3s;
+    }
+
+    .tech-item:hover{
+      background:#0b6cff;
+      color:white;
+      transform:scale(1.05);
+    }
+
+    /* Other Technologies */
+    .other{
+      text-align:center;
+      animation:fadeIn 1.2s ease;
+    }
+
+    .other h3{
+      margin-bottom:22px;
+      color:#111827;
+      font-size:23px;
+    }
+
+    .tags{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .tag{
+      background:white;
+      padding:11px 24px;
+      border-radius:50px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.07);
+      color:#0b6cff;
+      font-weight:500;
+      font-size:14.5px;
+      transition:all 0.3s;
+    }
+
+    .tag:hover{
+      background:#0b6cff;
+      color:white;
+      transform:translateY(-5px);
+    }
+
+    /* Responsive */
+    @media(max-width:1050px){
+      .skills-grid{ grid-template-columns:repeat(2,1fr); }
+    }
+    @media(max-width:700px){
+      .skills-grid{ grid-template-columns:1fr; }
+      .container{ padding:28px 20px; }
+      nav{ flex-direction:column; gap:20px; }
+      .heading h1{ font-size:40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+
+  <div class="container">
+
+    <!-- Navbar -->
+    <nav>
+      <div class="logo">BG .</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="#" class="active">Skills</a></li>
+        <li><a href="Projects.html">Projects</a></li>
+        <li><a href="Experience.html">Experience</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Hire.html" class="hire-btn">Hire Me</a></li>
+      </ul>
+    </nav>
+
+    <!-- Heading -->
+    <div class="heading">
+      <span>My Skills</span>
+      <h1>Skills & <span>Technologies</span></h1>
+      <p>Technologies I use to build scalable, modern and efficient web applications.</p>
+    </div>
+
+    <!-- Skills Cards -->
+    <div class="skills-grid">
+      <!-- Card 1 -->
+      <div class="skill-card">
+        <div class="card-header">
+          <i class="fas fa-code"></i>
+          <h2>Frontend</h2>
+        </div>
+        <p class="card-desc">Building responsive and interactive user interfaces.</p>
+        <div class="tech-grid">
+          <div class="tech-item"><i class="fab fa-react"></i> React</div>
+          <div class="tech-item"><i class="fab fa-js"></i> JavaScript</div>
+          <div class="tech-item"><i class="fas fa-wind"></i> Tailwind CSS</div>
+          <div class="tech-item"><i class="fab fa-html5"></i> HTML5</div>
+          <div class="tech-item"><i class="fab fa-css3-alt"></i> CSS3</div>
+          <div class="tech-item"><i class="fab fa-bootstrap"></i> Bootstrap</div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="skill-card">
+        <div class="card-header">
+          <i class="fas fa-server"></i>
+          <h2>Backend</h2>
+        </div>
+        <p class="card-desc">Building robust APIs and scalable backend systems.</p>
+        <div class="tech-grid">
+          <div class="tech-item"><i class="fab fa-node-js"></i> Node.js</div>
+          <div class="tech-item"><i class="fas fa-fire"></i> Express.js</div>
+          <div class="tech-item"><i class="fas fa-leaf"></i> MongoDB</div>
+          <div class="tech-item"><i class="fas fa-fire"></i> Firebase</div>
+          <div class="tech-item"><i class="fas fa-cloud"></i> REST API</div>
+          <div class="tech-item"><i class="fas fa-key"></i> JWT</div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="skill-card">
+        <div class="card-header">
+          <i class="fas fa-toolbox"></i>
+          <h2>Tools & Platforms</h2>
+        </div>
+        <p class="card-desc">Tools that help me build faster and better.</p>
+        <div class="tech-grid">
+          <div class="tech-item"><i class="fab fa-git-alt"></i> Git</div>
+          <div class="tech-item"><i class="fab fa-github"></i> GitHub</div>
+          <div class="tech-item"><i class="fas fa-code"></i> VS Code</div>
+          <div class="tech-item"><i class="fas fa-cloud-upload-alt"></i> Vercel</div>
+          <div class="tech-item"><i class="fab fa-aws"></i> AWS</div>
+          <div class="tech-item"><i class="fab fa-figma"></i> Figma</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Technologies -->
+    <div class="other">
+      <h3>Other Technologies</h3>
+      <div class="tags">
+        <div class="tag">Sass</div>
+        <div class="tag">EmailJS</div>
+        <div class="tag">Postman</div>
+        <div class="tag">Netlify</div>
+        <div class="tag">Railway</div>
+        <div class="tag">Cloudinary</div>
+        <div class="tag">ES6+</div>
+        <div class="tag">MUI</div>
+        <div class="tag">Framer Motion</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JavaScript for Scroll Animation -->
+  <script>
+    // Card Animation on Scroll
+    const cards = document.querySelectorAll('.skill-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+
+    // Navbar Active Effect (Optional)
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelectorAll('nav ul li a').forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

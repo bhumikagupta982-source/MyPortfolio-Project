@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Contact | Bhumika Portfolio</title>
+
+  <!-- Google Font -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right,#edf4ff,#f8fbff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow-x:hidden;
+      position:relative;
+      padding:40px 0;
+    }
+
+    /* Background */
+
+    .blob1,
+    .blob2,
+    .blob3{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(40px);
+      animation:float 6s infinite ease-in-out;
+    }
+
+    .blob1{
+      width:260px;
+      height:260px;
+      background:#4da6ff;
+      bottom:-100px;
+      left:-80px;
+    }
+
+    .blob2{
+      width:180px;
+      height:180px;
+      background:#cfe5ff;
+      top:-50px;
+      right:100px;
+      animation-delay:2s;
+    }
+
+    .blob3{
+      width:120px;
+      height:120px;
+      background:#dcecff;
+      bottom:120px;
+      right:80px;
+      animation-delay:1s;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* Container */
+
+    .container{
+      width:92%;
+      max-width:1250px;
+      background:rgba(255,255,255,0.75);
+      backdrop-filter:blur(18px);
+      border-radius:30px;
+      padding:35px 40px;
+      position:relative;
+      z-index:10;
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+      animation:fade 1.2s ease;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* Navbar */
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:50px;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#0b6cff;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+      align-items:center;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-size:15px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a:hover{
+      color:#0b6cff;
+    }
+
+    .active{
+      color:#0b6cff;
+    }
+
+    .active::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-7px;
+      width:100%;
+      height:2px;
+      background:#0b6cff;
+    }
+
+    .hire-btn{
+      background:#0b6cff;
+      color:white;
+      padding:11px 22px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(11,108,255,0.3);
+    }
+
+    /* Heading */
+
+    .top{
+      text-align:center;
+      margin-bottom:45px;
+    }
+
+    .top span{
+      background:#eaf3ff;
+      color:#0b6cff;
+      padding:8px 18px;
+      border-radius:20px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .top h1{
+      margin-top:20px;
+      font-size:55px;
+      color:#111827;
+      line-height:1.2;
+    }
+
+    .top h1 span{
+      color:#0b6cff;
+    }
+
+    .top p{
+      margin-top:15px;
+      color:#6b7280;
+      font-size:16px;
+      line-height:1.8;
+    }
+
+    /* Contact Grid */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1.2fr 1fr;
+      gap:25px;
+      margin-bottom:35px;
+    }
+
+    /* Cards */
+
+    .card{
+      background:white;
+      border-radius:24px;
+      padding:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 15px 35px rgba(11,108,255,0.15);
+    }
+
+    .card h2{
+      color:#111827;
+      margin-bottom:25px;
+      font-size:24px;
+      position:relative;
+    }
+
+    .card h2::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:45px;
+      height:3px;
+      background:#0b6cff;
+      border-radius:10px;
+    }
+
+    /* Contact Info */
+
+    .info-box{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:22px;
+    }
+
+    .info-icon{
+      width:55px;
+      height:55px;
+      background:#eef5ff;
+      color:#0b6cff;
+      border-radius:16px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:22px;
+      flex-shrink:0;
+    }
+
+    .info-text h3{
+      font-size:16px;
+      color:#111827;
+      margin-bottom:5px;
+    }
+
+    .info-text p{
+      font-size:14px;
+      color:#6b7280;
+      line-height:1.6;
+    }
+
+    /* WhatsApp Button */
+
+    .whatsapp-btn{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      width:100%;
+      background:#0b6cff;
+      color:white;
+      padding:15px;
+      border-radius:14px;
+      text-decoration:none;
+      margin-top:20px;
+      transition:0.4s;
+      box-shadow:0 5px 15px rgba(11,108,255,0.25);
+    }
+
+    .whatsapp-btn:hover{
+      transform:translateY(-5px);
+    }
+
+    /* Form */
+
+    .input-box{
+      margin-bottom:18px;
+    }
+
+    .input-box input,
+    .input-box textarea{
+      width:100%;
+      padding:15px;
+      border:1px solid #dcecff;
+      border-radius:14px;
+      outline:none;
+      font-size:14px;
+      transition:0.3s;
+      background:#f8fbff;
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus{
+      border-color:#0b6cff;
+      box-shadow:0 0 10px rgba(11,108,255,0.15);
+    }
+
+    textarea{
+      resize:none;
+      height:140px;
+    }
+
+    .send-btn{
+      width:100%;
+      border:none;
+      background:#0b6cff;
+      color:white;
+      padding:16px;
+      border-radius:14px;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 5px 15px rgba(11,108,255,0.25);
+    }
+
+    .send-btn:hover{
+      transform:translateY(-5px);
+    }
+
+    /* Right Side */
+
+    .illustration{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+
+    .illustration img{
+      width:100%;
+      max-width:260px;
+      animation:floatImage 4s infinite ease-in-out;
+    }
+
+    @keyframes floatImage{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-15px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    .illustration h3{
+      margin-top:20px;
+      font-size:26px;
+      color:#111827;
+      line-height:1.5;
+    }
+
+    .illustration h3 span{
+      color:#0b6cff;
+    }
+
+    .illustration p{
+      margin-top:15px;
+      color:#6b7280;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    /* Social */
+
+    .social{
+      background:white;
+      border-radius:24px;
+      padding:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      text-align:center;
+    }
+
+    .social h2{
+      margin-bottom:25px;
+      color:#111827;
+      font-size:24px;
+    }
+
+    .social-links{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:18px;
+    }
+
+    .social-links a{
+      width:60px;
+      height:60px;
+      background:#eef5ff;
+      color:#0b6cff;
+      border-radius:18px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:24px;
+      transition:0.4s;
+      text-decoration:none;
+    }
+
+    .social-links a:hover{
+      background:#0b6cff;
+      color:white;
+      transform:translateY(-8px);
+    }
+
+    /* Responsive */
+
+    @media(max-width:1050px){
+
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:700px){
+
+      .container{
+        width:92%;
+        padding:25px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:18px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .top h1{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- Background -->
+
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+
+  <!-- Main Container -->
+
+  <div class="container">
+
+    <!-- Navbar -->
+
+    <nav>
+
+      <div class="logo">
+        BG .
+      </div>
+
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="About.html">About</a></li>
+
+        <li><a href="Skills.html">Skills</a></li>
+
+        <li><a href="Projects.html">Projects</a></li>
+
+        <li><a href="Experience.html">Experience</a></li>
+
+        <li><a href="Contact.html" class="active">Contact</a></li>
+
+        <li>
+          <a href="Hire.html" class="hire-btn">
+            Hire Me
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <!-- Top -->
+
+    <div class="top">
+
+      <span>
+        Get In Touch
+      </span>
+
+      <h1>
+        Let's Build Something
+        <span>Together</span>
+      </h1>
+
+      <p>
+        Have a project idea or want to collaborate?
+        I'd love to hear from you.
+      </p>
+
+    </div>
+
+    <!-- Contact Grid -->
+
+    <div class="contact-grid">
+
+      <!-- Left -->
+
+      <div class="card">
+
+        <h2>
+          Let's Connect
+        </h2>
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+
+          <div class="info-text">
+
+            <h3>Email</h3>
+
+            <p>
+              bhumikagupta982@gmail.com
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+
+          <div class="info-text">
+
+            <h3>WhatsApp</h3>
+
+            <p>
+              +91 9826386248
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fas fa-location-dot"></i>
+          </div>
+
+          <div class="info-text">
+
+            <h3>Location</h3>
+
+            <p>
+              Balaghat, Madhya Pradesh
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="info-box">
+
+          <div class="info-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+
+          <div class="info-text">
+
+            <h3>Response Time</h3>
+
+            <p>
+              Within 24 Hours
+            </p>
+
+          </div>
+
+        </div>
+
+        <a href="https://wa.me/919826386248"
+        target="_blank"
+        class="whatsapp-btn">
+
+          <i class="fab fa-whatsapp"></i>
+
+          Chat on WhatsApp
+
+        </a>
+
+      </div>
+
+      <!-- Middle -->
+
+      <div class="card">
+
+        <h2>
+          Send Me a Message
+        </h2>
+
+        <!-- WORKING EMAIL FORM -->
+
+        <form action="https://formsubmit.co/bhumikagupta982@gmail.com"
+        method="POST">
+
+          <div class="input-box">
+
+            <input type="text"
+            name="name"
+            placeholder="Your Name"
+            required>
+
+          </div>
+
+          <div class="input-box">
+
+            <input type="email"
+            name="email"
+            placeholder="Your Email"
+            required>
+
+          </div>
+
+          <div class="input-box">
+
+            <input type="text"
+            name="subject"
+            placeholder="Subject">
+
+          </div>
+
+          <div class="input-box">
+
+            <textarea
+            name="message"
+            placeholder="Your Message"
+            required></textarea>
+
+          </div>
+
+          <!-- Hidden Settings -->
+
+          <input type="hidden"
+          name="_captcha"
+          value="false">
+
+          <input type="hidden"
+          name="_template"
+          value="table">
+
+          <input type="hidden"
+          name="_subject"
+          value="New Portfolio Message!">
+
+          <input type="hidden"
+          name="_next"
+          value="https://bhumikagupta982-source.github.io/">
+
+          <!-- Button -->
+
+          <button type="submit"
+          class="send-btn">
+
+            <i class="fas fa-paper-plane"></i>
+
+            Send Message
+
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- Right -->
+
+      <div class="card illustration">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png">
+
+        <h3>
+          Let's turn your ideas
+          into <span>real-world solutions.</span>
+        </h3>
+
+        <p>
+          Available for frontend projects,
+          creative collaborations and learning opportunities.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- Social -->
+
+    <div class="social">
+
+      <h2>
+        Connect With Me
+      </h2>
+
+      <div class="social-links">
+
+        <a href="https://github.com/Bhumikagupta982-source"
+        target="_blank">
+
+          <i class="fab fa-github"></i>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/bhumika-gupta-624631348/"
+        target="_blank">
+
+          <i class="fab fa-linkedin"></i>
+
+        </a>
+
+        <a href="https://www.instagram.com/bhumikagupta982/"
+        target="_blank">
+
+          <i class="fab fa-instagram"></i>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

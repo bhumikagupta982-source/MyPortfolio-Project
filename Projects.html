@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Projects | Bhumika Portfolio</title>
+
+  <!-- Google Font -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(to right,#edf4ff,#f7fbff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow-x:hidden;
+      position:relative;
+      padding:40px 0;
+    }
+
+    /* Background */
+
+    .blob1,
+    .blob2,
+    .blob3{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(35px);
+      animation:float 6s infinite ease-in-out;
+    }
+
+    .blob1{
+      width:260px;
+      height:260px;
+      background:#4da6ff;
+      bottom:-100px;
+      left:-80px;
+    }
+
+    .blob2{
+      width:180px;
+      height:180px;
+      background:#b8dcff;
+      top:-50px;
+      right:100px;
+      animation-delay:2s;
+    }
+
+    .blob3{
+      width:120px;
+      height:120px;
+      background:#dcecff;
+      bottom:100px;
+      right:80px;
+      animation-delay:1s;
+    }
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-20px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+
+    }
+
+    /* Container */
+
+    .container{
+      width:92%;
+      max-width:1250px;
+      background:rgba(255,255,255,0.7);
+      backdrop-filter:blur(18px);
+      border-radius:30px;
+      padding:30px 40px;
+      position:relative;
+      z-index:10;
+      box-shadow:0 10px 40px rgba(0,0,0,0.08);
+      animation:fade 1.2s ease;
+    }
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    /* Navbar */
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:50px;
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:700;
+      color:#0b6cff;
+    }
+
+    nav ul{
+      display:flex;
+      gap:30px;
+      list-style:none;
+      align-items:center;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-size:15px;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a:hover{
+      color:#0b6cff;
+    }
+
+    .active{
+      color:#0b6cff;
+    }
+
+    .active::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-7px;
+      width:100%;
+      height:2px;
+      background:#0b6cff;
+    }
+
+    .hire-btn{
+      background:#0b6cff;
+      color:white;
+      padding:11px 22px;
+      border-radius:10px;
+      box-shadow:0 5px 15px rgba(11,108,255,0.3);
+    }
+
+    /* Top */
+
+    .top{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .top span{
+      background:#eaf3ff;
+      color:#0b6cff;
+      padding:8px 18px;
+      border-radius:20px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .top h1{
+      font-size:55px;
+      margin-top:20px;
+      color:#111827;
+    }
+
+    .top h1 span{
+      background:none;
+      padding:0;
+      color:#0b6cff;
+      font-size:55px;
+    }
+
+    .top p{
+      color:#6b7280;
+      margin-top:15px;
+      font-size:16px;
+      line-height:1.8;
+    }
+
+    /* Projects */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .project-card{
+      background:white;
+      border-radius:22px;
+      padding:24px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.06);
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 35px rgba(11,108,255,0.15);
+    }
+
+    .project-card::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:5px;
+      background:#0b6cff;
+      top:0;
+      left:0;
+    }
+
+    .icon{
+      width:65px;
+      height:65px;
+      background:#eef5ff;
+      color:#0b6cff;
+      border-radius:18px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:28px;
+      margin-bottom:20px;
+    }
+
+    .project-card h2{
+      font-size:22px;
+      color:#111827;
+      margin-bottom:12px;
+    }
+
+    .project-card p{
+      color:#6b7280;
+      line-height:1.8;
+      font-size:14px;
+      margin-bottom:22px;
+    }
+
+    .btn{
+      display:inline-block;
+      background:#0b6cff;
+      color:white;
+      padding:12px 22px;
+      border-radius:10px;
+      text-decoration:none;
+      font-size:14px;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(11,108,255,0.25);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    /* Responsive */
+
+    @media(max-width:700px){
+
+      .container{
+        width:92%;
+        padding:25px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:18px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+
+      .top h1{
+        font-size:38px;
+      }
+
+      .top h1 span{
+        font-size:38px;
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- Background -->
+
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+
+  <!-- Main Container -->
+
+  <div class="container">
+
+    <!-- Navbar -->
+
+    <nav>
+
+      <div class="logo">
+        BG .
+      </div>
+
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="About.html">About</a></li>
+
+        <li><a href="Skills.html">Skills</a></li>
+
+        <li><a href="Projects.html" class="active">Projects</a></li>
+
+        <li><a href="Experience.html">Experience</a></li>
+
+        <li><a href="Contact.html">Contact</a></li>
+
+        <li>
+          <a href="Hire.html" class="hire-btn">
+            Hire Me
+          </a>
+        </li>
+
+      </ul>
+
+    </nav>
+
+    <!-- Top -->
+
+    <div class="top">
+
+      <span>
+        My Projects
+      </span>
+
+      <h1>
+        Creative <span>Projects</span>
+      </h1>
+
+      <p>
+        A collection of responsive and creative
+        frontend projects built using HTML,
+        CSS and JavaScript.
+      </p>
+
+    </div>
+
+    <!-- Projects Grid -->
+
+    <div class="projects-grid">
+
+      <!-- Attendance Manager -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-calendar-check"></i>
+        </div>
+
+        <h2>Attendance Manager</h2>
+
+        <p>
+          Smart attendance management web app
+          with modern dashboard and responsive UI.
+        </p>
+
+        <a href="https://saa-s-attendance-manager--bhoomug.replit.app/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Number Counter -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+
+        <h2>Number Counter</h2>
+
+        <p>
+          Interactive counter project with increment
+          and decrement functionality.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Incre-decre-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- New Year -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-gift"></i>
+        </div>
+
+        <h2>New Year 2026</h2>
+
+        <p>
+          Creative celebration website with
+          aesthetic animations and modern design.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/New-Year-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Ninja -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-user-ninja"></i>
+        </div>
+
+        <h2>Ninja Project</h2>
+
+        <p>
+          Practice frontend project with responsive
+          layout and modern styling.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Ninja-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Secret Crush -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-heart"></i>
+        </div>
+
+        <h2>Secret Crush</h2>
+
+        <p>
+          Romantic themed website with creative
+          frontend animations and UI effects.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Secrect-crush-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Todo -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-list-check"></i>
+        </div>
+
+        <h2>To-Do List App</h2>
+
+        <p>
+          Task management app with clean design
+          and JavaScript functionality.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Toodo-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Travel -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-plane"></i>
+        </div>
+
+        <h2>Travel Moments</h2>
+
+        <p>
+          Travel themed responsive website with
+          smooth UI and animations.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Travel-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Techno Anniversary -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-star"></i>
+        </div>
+
+        <h2>Techno Anniversary</h2>
+
+        <p>
+          Event celebration website with aesthetic
+          frontend design and effects.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/TECHNO-ANIVERSARY-PROJECT/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Ask You Out -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-envelope-open-heart"></i>
+        </div>
+
+        <h2>Ask You Out</h2>
+
+        <p>
+          Proposal themed creative website with
+          modern interactive effects.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/asking-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Romantic Calculator -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+
+        <h2>Romantic Calculator</h2>
+
+        <p>
+          Stylish calculator project with aesthetic
+          red romantic UI design.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Calaculator-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Magic Moment -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-ring"></i>
+        </div>
+
+        <h2>Magic Moment</h2>
+
+        <p>
+          Dating inspired modern website with
+          responsive layout and smooth UI.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Dating-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Explore MP -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-location-dot"></i>
+        </div>
+
+        <h2>Explore MP</h2>
+
+        <p>
+          Tourism website showcasing beautiful
+          places of Madhya Pradesh.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Destination-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Hotel -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-hotel"></i>
+        </div>
+
+        <h2>Hotel Sweet Moon</h2>
+
+        <p>
+          Modern hotel booking style website
+          with responsive UI sections.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/HotelSweetMoon-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- AI Tools -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-robot"></i>
+        </div>
+
+        <h2>AI Tools Website</h2>
+
+        <p>
+          AI tools listing website with clean
+          interface and responsive layout.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Ai-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Movie Show -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-film"></i>
+        </div>
+
+        <h2>Movie Show Review</h2>
+
+        <p>
+          Movie review website with modern
+          frontend UI and sections.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/MovieShow-project"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Techno Practice -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-code"></i>
+        </div>
+
+        <h2>Techno Practice</h2>
+
+        <p>
+          Frontend practice website with modern
+          design and responsive layout.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Techno-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+      <!-- Valentine -->
+
+      <div class="project-card">
+
+        <div class="icon">
+          <i class="fas fa-heart-circle-bolt"></i>
+        </div>
+
+        <h2>Valentine Surprise</h2>
+
+        <p>
+          Romantic themed website with smooth
+          animations and creative UI effects.
+        </p>
+
+        <a href="https://bhumikagupta982-source.github.io/Valentine-Suprise-project/"
+        target="_blank" class="btn">
+
+          View Project
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

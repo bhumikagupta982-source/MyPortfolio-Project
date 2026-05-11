@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Bhumika Gupta</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg, #edf4ff, #f0f7ff);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      padding: 20px;
+    }
+
+    /* Background Blobs */
+    .blob1, .blob2, .blob3{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(35px);
+      opacity: 0.65;
+      animation:float 7s infinite ease-in-out;
+    }
+
+    .blob1{ width:260px; height:260px; background:#4da6ff; bottom:-90px; left:-90px; }
+    .blob2{ width:190px; height:190px; background:#a3d4ff; top:-60px; right:140px; animation-delay:2.5s; }
+    .blob3{ width:130px; height:130px; background:#d0e9ff; bottom:90px; right:110px; animation-delay:1s; }
+
+    @keyframes float{
+      0%, 100% { transform:translateY(0); }
+      50% { transform:translateY(-25px); }
+    }
+
+    /* Main Container */
+    .container{
+      width: 100%;
+      max-width: 1000px;
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(22px);
+      border-radius:32px;
+      padding: 40px 50px;
+      box-shadow:0 15px 60px rgba(0,0,0,0.12);
+      animation:fade 1.6s ease;
+    }
+
+    @keyframes fade{
+      from{ opacity:0; transform:translateY(50px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+
+    /* Navbar */
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:55px;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#0b6cff;
+      letter-spacing: -1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:34px;
+      align-items:center;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#444;
+      font-size:16px;
+      font-weight:500;
+      transition:0.3s;
+      position:relative;
+    }
+
+    nav ul li a:hover{ color:#0b6cff; }
+
+    .active{
+      color:#0b6cff;
+    }
+    .active::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-8px;
+      width:100%;
+      height:2.5px;
+      background:#0b6cff;
+    }
+
+    .hire-btn{
+      background:#0b6cff;
+      color:white;
+      padding:12px 26px;
+      border-radius:50px;
+      font-weight:600;
+      box-shadow:0 6px 20px rgba(11,108,255,0.3);
+      transition:0.3s;
+    }
+    .hire-btn:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 25px rgba(11,108,255,0.4);
+    }
+
+    /* About Section */
+    .about{
+      display:flex;
+      gap:70px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    /* Left - Content */
+    .story{
+      flex:1;
+      min-width:320px;
+    }
+
+    .story h3{
+      font-size:15.5px;
+      color:#0b6cff;
+      font-weight:600;
+      letter-spacing:1px;
+      margin-bottom:10px;
+    }
+
+    .story h1{
+      font-size:46px;
+      line-height:1.15;
+      color:#111827;
+      margin-bottom:22px;
+    }
+
+    .story h1 span{
+      color:#0b6cff;
+    }
+
+    .story p{
+      color:#555;
+      line-height:1.85;
+      font-size:16.2px;
+      margin-bottom:45px;
+    }
+
+    /* Timeline */
+    .timeline{
+      display:flex;
+      flex-direction:column;
+      gap:32px;
+    }
+
+    .timeline-item{
+      display:flex;
+      gap:22px;
+    }
+
+    .timeline-icon{
+      width:52px;
+      height:52px;
+      background:linear-gradient(135deg, #e0f0ff, #c3e0ff);
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      color:#0b6cff;
+      flex-shrink:0;
+      box-shadow:0 4px 12px rgba(11,108,255,0.15);
+    }
+
+    .timeline-content h3{
+      font-size:19px;
+      font-weight:600;
+      color:#111827;
+      margin-bottom:8px;
+    }
+
+    .timeline-content p{
+      color:#666;
+      line-height:1.75;
+      font-size:15.5px;
+    }
+
+    /* Right - Profile */
+    .profile{
+      flex:1;
+      max-width:380px;
+      margin:auto;
+      position:relative;
+    }
+
+    .circle{
+      width: 355px;
+      height: 355px;
+      border-radius:50%;
+      overflow:hidden;
+      border:6px solid #ffffff;
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+      position:relative;
+    }
+
+    .circle img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    /* Floating Stats */
+    .stat-card{
+      position:absolute;
+      background:white;
+      padding:14px 20px;
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      text-align:center;
+      font-size:14.5px;
+      line-height:1.4;
+      font-weight:600;
+      color:#333;
+      z-index:10;
+      border:1px solid #f0f7ff;
+    }
+
+    .stat1{ top:20px; right:-45px; }
+    .stat2{ bottom:90px; left:-55px; }
+    .stat3{ bottom:35px; right:-40px; }
+
+    .stat-card i{
+      font-size:26px;
+      color:#0b6cff;
+      margin-bottom:6px;
+      display:block;
+    }
+
+    /* Multiple Hats */
+    .hats{
+      margin-top:45px;
+      text-align:center;
+    }
+
+    .hats p{
+      color:#555;
+      font-weight:500;
+      margin-bottom:14px;
+    }
+
+    .hats-tags{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .tag{
+      background:#f0f7ff;
+      color:#0b6cff;
+      padding:9px 22px;
+      border-radius:50px;
+      font-size:14.5px;
+      font-weight:500;
+      box-shadow:0 4px 12px rgba(11,108,255,0.1);
+    }
+
+    /* Responsive */
+    @media(max-width:980px){
+      .about{
+        gap:50px;
+      }
+    }
+
+    @media(max-width:900px){
+      .about{
+        flex-direction:column;
+        text-align:center;
+      }
+      .profile{
+        order:-1;
+        margin-bottom:30px;
+      }
+      .stat-card{
+        position:static;
+        margin:12px auto;
+        display:inline-block;
+      }
+    }
+
+    @media(max-width:650px){
+      .container{
+        padding:28px 20px;
+      }
+      nav{
+        flex-direction:column;
+        gap:22px;
+      }
+      .story h1{
+        font-size:38px;
+      }
+      .circle{
+        width: 300px;
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="blob3"></div>
+
+  <div class="container">
+    <!-- Navbar -->
+    <nav>
+      <div class="logo">BG .</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#" class="active">About</a></li>
+        <li><a href="Skills.html">Skills</a></li>
+        <li><a href="Projects.html">Projects</a></li>
+        <li><a href="Experience.html">Experience</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="Hire.html" class="hire-btn">Hire Me</a></li>
+      </ul>
+    </nav>
+
+    <!-- About Content -->
+    <section class="about">
+
+      <!-- Left Story -->
+      <div class="story">
+        <h3>ABOUT ME</h3>
+        <h1>My Story. My Drive.<br><span>My Vision.</span></h1>
+        
+        <p>
+         I love creating aesthetic and responsive websites That combine clean design with smooth functionality. With a background in frontend development and a passion for UI/UX design, I strive to build digital experiences that are not only visually appealing but also user-friendly and impactful. 
+         Currently improving my skills inReact, JavaScript and Full Stack Development.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fas fa-rocket"></i></div>
+            <div class="timeline-content">
+              <h3>01 The Beginning</h3>
+              <p>My coding journey started with curiosity,
+                YouTube tutorials, and daily practice.
+                I began learning HTML, CSS and JavaScript
+                while building small creative projects..</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fas fa-laptop-code"></i></div>
+            <div class="timeline-content">
+              <h3>02 Where I Am Now</h3>
+              <p>Currently, I build responsive frontend websites
+                 and modern UI designs.
+                 I enjoy creating clean layouts, animations,
+                 and interactive web experiences..</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-icon"><i class="fas fa-bullseye"></i></div>
+            <div class="timeline-content">
+              <h3>03 Where I'm Going</h3>
+              <p>My goal is to become a professional
+                full-stack developer and work on impactful
+                real-world projects using modern technologies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Profile -->
+      <div class="profile">
+        <div class="circle">
+          <img src="imag.jpeg" alt="Bhumika Gupta">
+        </div>
+
+        <!-- Floating Stats -->
+        <div class="stat-card stat1">
+          <i class="fas fa-briefcase"></i>
+          Html,CSS<br>JS,React
+        </div>
+        <div class="stat-card stat2">
+          <i class="fas fa-code"></i>
+          10+ Projects<br>Frontend Focus
+        </div>
+        <div class="stat-card stat3">
+          <i class="fas fa-graduation-cap"></i>
+        Web Learner<br>Frontend Developer <br> UI Designer
+        </div>
+
+        <div class="hats">
+          <p>I wear multiple hats</p>
+          <div class="hats-tags">
+            <div class="tag">Frontend Developer</div>
+            <div class="tag">UI Designer</div>
+            <div class="tag">Problem Solver</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+</body>
+</html>
